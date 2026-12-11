@@ -1,5 +1,10 @@
 # Histórico técnico — interface Next.js do rastreamento
 
+## NEXT 1.2.1 · 10/12/2026 — auditoria do lockfile
+
+- Atualiza as versões resolvidas dentro das faixas declaradas, incluindo `socket.io-client` 4.8.4, e direciona a dependência transitiva `ws` de `engine.io-client` para 8.23.2. O ajuste deve ser removido quando `engine.io-client` passar a aceitar uma versão corrigida.
+- A auditoria passou de uma ocorrência crítica e três altas para zero nessas severidades. Cinco ocorrências moderadas da cadeia de ferramentas ESLint permanecem. O limite do CI continua `npm audit --audit-level=high`.
+
 ## NEXT 1.2.0 · 14/11/2026 — integração NestJS com credencial privada
 
 - Adicionado `src/utils/route-input.ts`: validação de `routeId`, `placeId`, busca e origem HTTP(S) do backend.

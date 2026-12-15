@@ -11,7 +11,7 @@ export type MapNewRouteProps = {
 export function MapNewRoute(props: MapNewRouteProps) {
   const { directionsData } = props;
   const mapContainerRef = useRef<HTMLDivElement>(null);
-  const map = useMap(mapContainerRef);
+  const { map, mapError } = useMap(mapContainerRef);
 
   useEffect(() => {
     if (!map || !directionsData) {
@@ -33,5 +33,6 @@ export function MapNewRoute(props: MapNewRouteProps) {
     });
   }, [map, directionsData]);
 
+  if (mapError) return <p role="status" className="w-2/3 p-6 text-contrast">{mapError}</p>;
   return <div className="w-2/3 h-full" ref={mapContainerRef} />;
 }

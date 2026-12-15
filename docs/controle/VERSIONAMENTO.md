@@ -1,5 +1,11 @@
 # Histórico técnico — interface Next.js do rastreamento
 
+## NEXT 1.2.2 · 15/12/2026 — inicialização do mapa sem geolocalização
+
+- A posição do navegador é opcional. Permissão negada, ausência da API e timeout usam uma visão geral até que uma rota determine o enquadramento.
+- Motorista, prévia da nova rota e administração mostram uma mensagem quando o SDK do Google Maps falha ao carregar.
+- O plano registra os testes de localização com respostas simuladas. A homologação com Google Maps real continua fora desta cobertura.
+
 ## NEXT 1.2.1 · 10/12/2026 — auditoria do lockfile
 
 - Atualiza as versões resolvidas dentro das faixas declaradas, incluindo `socket.io-client` 4.8.4, e direciona a dependência transitiva `ws` de `engine.io-client` para 8.23.2. O ajuste deve ser removido quando `engine.io-client` passar a aceitar uma versão corrigida.

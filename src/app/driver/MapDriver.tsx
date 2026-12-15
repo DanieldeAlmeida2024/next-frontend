@@ -11,7 +11,7 @@ export type MapDriverProps = { routeIdElementId: string };
 
 export function MapDriver({ routeIdElementId }: MapDriverProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
-  const map = useMap(mapContainerRef);
+  const { map, mapError } = useMap(mapContainerRef);
 
   useEffect(() => {
     if (!map || !routeIdElementId) return;
@@ -85,5 +85,6 @@ export function MapDriver({ routeIdElementId }: MapDriverProps) {
     };
   }, [routeIdElementId, map]);
 
+  if (mapError) return <p role="status" className="w-2/3 p-6 text-contrast">{mapError}</p>;
   return <div className="w-2/3 h-full" ref={mapContainerRef} />;
 }

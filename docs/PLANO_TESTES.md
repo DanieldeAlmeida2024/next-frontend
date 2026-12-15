@@ -8,6 +8,7 @@ Versão 1.1.0 · 14/11/2026
 npm ci
 npm audit --audit-level=high
 npm run lint
+npm test
 npm run build
 ```
 
@@ -44,5 +45,8 @@ npm run build
 | NEXT-T05 | Modo demo ausente | Bloqueio por padrão |
 | NEXT-T06 | Segredo servidor ausente ou curto | Falha antes de enviar requisição; chave somente em header |
 | NEXT-T07 | Opt-in explícito do laboratório | Só `true` habilita modo demo |
+| NEXT-MAP-01 | Geolocalização concedida | Centro usa latitude e longitude recebidas, com zoom aproximado |
+| NEXT-MAP-02 | Permissão negada ou timeout | Mapa abre com visão geral |
+| NEXT-MAP-03 | Navegador sem geolocalização | Mapa abre com visão geral |
 
 Rodar `npm test`, `npm run lint`, `npm run build` e `npm audit --audit-level=high` no CI. Não há teste real de servidor NestJS, Google Maps ou usuário autenticado; os testes de integração completos permanecem pendentes.

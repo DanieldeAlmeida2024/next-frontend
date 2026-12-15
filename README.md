@@ -47,6 +47,8 @@ npm run build
 
 O workflow `.github/workflows/security-build.yml` verifica auditoria de dependências, lint e build. Integração E2E com mapas, broker e backend depende do ambiente completo de laboratório e não é inferida do resultado de build.
 
+O mapa abre com uma visão geral quando a localização está indisponível ou é negada. Com permissão e posição disponível, a exibição começa centralizada nessa posição. Se o SDK do Google Maps falhar ao carregar, a tela sinaliza a indisponibilidade do mapa.
+
 ## Projeto completo
 
 [Orquestração e arquitetura](../Sistema-de-rastreamento-de-veiculos---Curso-Full-Cycle-2.0-) · [Backend NestJS](../nestjs-api) · [Simulador Go](../golang-simulator) · [Mensageria Kafka](../kafka).

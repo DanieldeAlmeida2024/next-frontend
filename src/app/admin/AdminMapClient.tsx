@@ -8,7 +8,7 @@ import { isMoveForRoute, validGps } from "../../utils/route-socket-data";
 
 function AdminMapClient() {
   const mapContainerRef = useRef<HTMLDivElement>(null);
-  const map = useMap(mapContainerRef);
+  const { map, mapError } = useMap(mapContainerRef);
 
   useEffect(() => {
     if (!map) return;
@@ -51,6 +51,7 @@ function AdminMapClient() {
     };
   }, [map]);
 
+  if (mapError) return <p role="status" className="p-6 text-contrast">{mapError}</p>;
   return <div className="h-full w-full" ref={mapContainerRef} />;
 }
 

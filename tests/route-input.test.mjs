@@ -51,3 +51,11 @@ test("NEXT-T04: Directions require valid addresses and place IDs", () => {
   assert.equal(parseDirections({ ...good, routes: [{ legs: [{ start_address: "", end_address: "B" }] }] }), null);
   assert.equal(parseDirections({ ...good, request: { origin: { place_id: "/" } } }), null);
 });
+
+test("o caminho resolvido precisa manter a origem configurada do Nest", () => {
+  const base = "https://api.example.test";
+  for (const path of ["/\\other.example.test/path", "/\t/other.example.test/path"]) {
+    assert.throws(() => nestApiUrl(base, path), /Caminho interno/);
+  }
+  assert.equal(nestApiUrl(base, "/routes?a=1").origin, base);
+});

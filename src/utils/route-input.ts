@@ -48,7 +48,11 @@ export function nestApiUrl(base: string | undefined, path: string): URL {
   if (!path.startsWith("/") || path.startsWith("//")) {
     throw new Error("Caminho interno inválido");
   }
-  return new URL(path, origin);
+  const url = new URL(path, origin);
+  if (url.origin !== origin || url.username || url.password) {
+    throw new Error("Caminho interno inválido");
+  }
+  return url;
 }
 
 export type RouteDirections = Readonly<{

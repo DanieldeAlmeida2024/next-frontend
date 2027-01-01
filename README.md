@@ -1,6 +1,6 @@
 # Interface de Rastreamento de Veículos — Next.js
 
-Frontend web do sistema de rastreamento de veículos da Imersão Full Cycle, com criação de rotas, consulta de mapas, painel do motorista e visualização de posições. Integra-se à [API NestJS](../nestjs-api) e utiliza serviços do Google Maps.
+Frontend web do sistema de rastreamento de veículos da Imersão Full Cycle, com criação de rotas, consulta de mapas, painel do motorista e visualização de posições. Integra-se à [API NestJS](https://github.com/DanieldeAlmeida2024/nestjs-api) e utiliza serviços do Google Maps.
 
 ## Tecnologias
 
@@ -47,11 +47,11 @@ npm run build
 
 O workflow `.github/workflows/security-build.yml` verifica auditoria de dependências, lint e build. Integração E2E com mapas, broker e backend depende do ambiente completo de laboratório e não é inferida do resultado de build.
 
-O mapa abre com uma visão geral quando a localização está indisponível ou é negada. Com permissão e posição disponível, a exibição começa centralizada nessa posição. Se o SDK do Google Maps falhar ao carregar, a tela sinaliza a indisponibilidade do mapa.
+Se o navegador bloquear a geolocalização ou fornecer coordenadas inválidas, o mapa abre com uma visão geral (zoom 3). Uma posição válida, inclusive (0, 0), centraliza o mapa com zoom 15. Se o SDK do Google Maps falhar ao carregar, a tela sinaliza a indisponibilidade do mapa.
 
 ## Projeto completo
 
-[Orquestração e arquitetura](../Sistema-de-rastreamento-de-veiculos---Curso-Full-Cycle-2.0-) · [Backend NestJS](../nestjs-api) · [Simulador Go](../golang-simulator) · [Mensageria Kafka](../kafka).
+[Orquestração e arquitetura](https://github.com/DanieldeAlmeida2024/Sistema-de-rastreamento-de-veiculos---Curso-Full-Cycle-2.0-) · [Backend NestJS](https://github.com/DanieldeAlmeida2024/nestjs-api) · [Simulador Go](https://github.com/DanieldeAlmeida2024/golang-simulator) · [Mensageria Kafka](https://github.com/DanieldeAlmeida2024/kafka).
 
 [Requisitos](docs/REQUISITOS.md) · [Arquitetura](docs/ARQUITETURA.md) · [UML](docs/UML.puml) · [Plano de testes](docs/PLANO_TESTES.md).
 

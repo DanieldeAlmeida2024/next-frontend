@@ -1,10 +1,12 @@
+import { validGps } from "../utils/route-socket-data.ts";
+
 const neutralView = { center: { lat: 0, lng: 0 }, zoom: 3 };
 
 export async function getInitialMapView() {
-  const geolocation = globalThis.navigator?.geolocation;
-  if (!geolocation) return neutralView;
-
   try {
+    const geolocation = globalThis.navigator?.geolocation;
+    if (!geolocation) return neutralView;
+
     const position = await new Promise<GeolocationPosition>((resolve, reject) => {
       geolocation.getCurrentPosition(resolve, reject, {
         enableHighAccuracy: true,
@@ -12,7 +14,8 @@ export async function getInitialMapView() {
       });
     });
     const { latitude, longitude } = position.coords;
-    return { center: { lat: latitude, lng: longitude }, zoom: 15 };
+    const center = { lat: latitude, lng: longitude };
+    return validGps(center) ? { center, zoom: 15 } : neutralView;
   } catch {
     return neutralView;
   }

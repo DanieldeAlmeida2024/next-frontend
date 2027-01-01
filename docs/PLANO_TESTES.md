@@ -1,6 +1,6 @@
 # Plano de testes — next-frontend
 
-Versão 1.1.0 · 14/11/2026
+Versão 1.2.3 · 01/01/2027
 
 ## Gate automático
 
@@ -32,9 +32,9 @@ npm run build
 - **OBS-01:** comportamento com vários clientes, falhas de rede e latência.
 - **PRIV-01:** autorizações, consentimento e exposição de posições a terceiros.
 
-**Escopo real da CI:** dependências, audit de severidade alta/crítica, ESLint e build. Ainda há relatórios moderados de dependências transitivas; não são ignorados por npm audit fix --force nem falsamente declarados inexistentes.
+A CI instala as dependências do lockfile, bloqueia alertas altos ou críticos e executa ESLint, os testes Node e o build.
 
-## NEXT-CI 1.2.0 — contrato e credenciais privadas
+## Contratos, credenciais privadas e posição inicial do mapa
 
 | ID | Verificação automatizada | Resultado esperado |
 | --- | --- | --- |
@@ -48,5 +48,7 @@ npm run build
 | NEXT-MAP-01 | Geolocalização concedida | Centro usa latitude e longitude recebidas, com zoom aproximado |
 | NEXT-MAP-02 | Permissão negada ou timeout | Mapa abre com visão geral |
 | NEXT-MAP-03 | Navegador sem geolocalização | Mapa abre com visão geral |
+| NEXT-MAP-04 | Leitura de `navigator.geolocation` lança `SecurityError` | A posição inicial resolve com centro (0, 0) e zoom 3 |
+| NEXT-MAP-05 | Coordenada não finita, fora do intervalo, zero ou no limite | Só posições válidas recebem zoom 15 |
 
 Rodar `npm test`, `npm run lint`, `npm run build` e `npm audit --audit-level=high` no CI. Não há teste real de servidor NestJS, Google Maps ou usuário autenticado; os testes de integração completos permanecem pendentes.

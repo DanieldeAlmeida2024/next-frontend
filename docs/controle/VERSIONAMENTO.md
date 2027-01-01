@@ -1,5 +1,10 @@
 # Histórico técnico — interface Next.js do rastreamento
 
+## NEXT 1.2.3 · 01/01/2027 — posição inicial e revisão do lockfile
+
+- O mapa usa a visão geral se o acesso à API de localização lançar uma exceção ou se a posição falhar na mesma validação aplicada aos eventos do motorista. Os casos NEXT-MAP-04 e NEXT-MAP-05 cobrem essas condições.
+- `engine.io-client` 6.6.9 aceita `ws` 8.23.4 pela faixa declarada. Removida a fixação de `ws` em 8.23.2 e atualizadas as dependências transitivas apontadas pela auditoria, incluindo `js-yaml` 4.3.3. As versões diretas foram mantidas.
+
 ## NEXT 1.2.2 · 15/12/2026 — inicialização do mapa sem geolocalização
 
 - A posição do navegador é opcional. Permissão negada, ausência da API e timeout usam uma visão geral até que uma rota determine o enquadramento.

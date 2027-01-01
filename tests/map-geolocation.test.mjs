@@ -32,3 +32,31 @@ test("NEXT-MAP-03: mapa pode iniciar sem API de geolocalização", async (t) => 
   t.mock.getter(globalThis, "navigator", () => ({}));
   assert.deepEqual(await getInitialMapView(), neutralView);
 });
+
+test("NEXT-MAP-04: bloqueio ao ler a API de localização mantém a visão neutra", async (t) => {
+  t.mock.getter(globalThis, "navigator", () => ({
+    get geolocation() {
+      throw new DOMException("Localização bloqueada", "SecurityError");
+    },
+  }));
+
+  assert.deepEqual(await getInitialMapView(), neutralView);
+});
+
+test("NEXT-MAP-05: só coordenadas válidas aproximam o mapa", async (t) => {
+  for (const [latitude, longitude, zoom] of [
+    [NaN, 0, 3],
+    [91, 0, 3],
+    [0, -181, 3],
+    [0, 0, 15],
+    [-90, 180, 15],
+  ]) {
+    await t.test(`posição ${latitude}, ${longitude}`, async (t) => {
+      t.mock.getter(globalThis, "navigator", () => ({
+        geolocation: { getCurrentPosition: (success) => success({ coords: { latitude, longitude } }) },
+      }));
+      const view = zoom === 3 ? neutralView : { center: { lat: latitude, lng: longitude }, zoom };
+      assert.deepEqual(await getInitialMapView(), view);
+    });
+  }
+});

@@ -13,7 +13,7 @@
     "@googlemaps/google-maps-services-js": "^3.4.0",
     "@googlemaps/js-api-loader": "^1.16.8",
     "lodash": "^4.17.21",
-    "next": "15.5.29",
+    "next": "15.5.31",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "socket.io-client": "^4.8.1"
@@ -22,10 +22,10 @@
     "@types/google.maps": "^3.58.1",
     "@types/lodash": "^4.17.13",
     "@types/node": "^20",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "eslint": "^8",
-    "eslint-config-next": "15.5.29",
+    "eslint-config-next": "15.5.31",
     "postcss": "^8.5.32",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
